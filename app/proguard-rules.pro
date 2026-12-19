@@ -1,0 +1,1 @@
+# Regole ProGuard/R8 — MVP: minify disabilitato, file volutamente quasi vuoto.

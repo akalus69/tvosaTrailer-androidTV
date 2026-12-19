@@ -1,0 +1,10 @@
+<resources>
+    <color name="sfondo_tv">#FF101418</color>
+    <color name="testo_principale">#FFFFFFFF</color>
+    <color name="testo_secondario">#FFB0BEC5</color>
+    <color name="accent_tv">#FF00B8D4</color>
+    <color name="ic_launcher_background">#FF00B8D4</color>
+    <color name="item_card">#FF1B232B</color>
+    <color name="item_card_focus">#FF232E38</color>
+    <color name="item_card_border">#FF2A343D</color>
+</resources>

@@ -1,0 +1,4 @@
+<resources>
+    <!-- Tema TV basato su leanback: focus D-pad e stili nativi -->
+    <style name="Theme.TvosaTrailer" parent="Theme.Leanback" />
+</resources>

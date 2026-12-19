@@ -1,0 +1,34 @@
+# === Segreti — MAI nel repo (D10/D19) ===
+.youtube_key
+.youtube_key2
+.tmdb_key
+*.key
+*.jks
+keystore.properties
+local.properties
+
+# === Build Android ===
+.gradle/
+build/
+app/build/
+*.apk
+*.aab
+*.ap_
+*.dex
+captures/
+.externalNativeBuild/
+.cxx/
+
+# === IDE ===
+.idea/
+*.iml
+.vscode/
+
+# === OS / Python ===
+Thumbs.db
+.DS_Store
+__pycache__/
+*.pyc
+
+# === Screenshot di test (artefatti verifica TV — non nel repo) ===
+tt_*.png
