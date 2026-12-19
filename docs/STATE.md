@@ -695,3 +695,23 @@ Feedback dal divano dell'utente (osservazioni 18/12, decisioni 19/12): ① a vol
 **Aperti (invariati)**: attribuzione TMDB (ToS); Q8=C (watchlist senza match JustWatch); «a volte non prende il trailer» resta legato alle chiavi YouTube (entrambe 429 → scraping: gradino più fragile) — migliorerà al rientro quota; i percorsi A (navigazione durante la ricerca) e B (watchdog/trailer morto) sono verificati a codice, il test su TV richiede condizioni specifiche.
 
 Nessun commit (il repo non è ancora `git init`: l'utente crea il repo GitHub a progetto finito; prima del primo commit aggiungere `tt_*.png` al `.gitignore`).
+
+---
+
+## <b>Pubblicazione su GitHub — 19/12/2026 [repo pubblico · gate sicurezza · push ok]</b>
+
+L'utente ha creato il repo: **https://github.com/akalus69/tvosaTrailer-androidTV** (pubblico, branch `main`). Vincoli dell'utente (verbatim): «a) non copiare le mie chiavi; b) non copiare neanche l'APK da dove si estrarrebbero le mie chiavi» — rispettati alla lettera.
+
+**Gate pre-push** (tutti passati; verificati con `git ls-files` + `git grep --cached` sullo staged, non sul working tree):
+- contenuti staged: **nessuna chiave YouTube** (pattern `AIza`+35 char), **nessuna chiave TMDB** (32 hex)
+- file staged: nessun `.youtube_key`/`.youtube_key2`/`.tmdb_key`, nessun `local.properties`, nessun `.apk`/`.aab`/`.keystore`, nessuno screenshot `tt_*.png` (gitignored)
+- **36 file** pubblicati: codice (`app/src/main/**`), res (incl. icona `ic_launcher_tvosa.png`), gradle, docs (STATE/spec/spec-a1), CONTEXT.md, README.md, video demo
+- le chiavi restano solo nei file gitignored della root; `app/build.gradle.kts` le inietta in `BuildConfig` a build time (file mancante → fallback graceful, nessun crash). L'APK debug contiene le chiavi in BuildConfig → **mai nel repo** (decompilabile).
+
+**README.md** (nuovo, in italiano): guida configurazione chiavi **free** — TMDB (account → Settings → API → Developer free → API key v3 32 char → file `.tmdb_key`) e YouTube Data API v3 (Google Cloud Console → progetto free → abilita API → Credentials → 2 chiavi → `.youtube_key`/`.youtube_key2`, rotazione automatica su quota); build/installazione adb; struttura del progetto; attribuzione TMDB (ToS).
+
+**Video demo**: `docs/media/tvosatrailer-movie-night.mp4` (42.743.174 byte — sotto il limite 100 MB di GitHub, niente LFS), copiato da `Downloads/TvosaTrailer — A movie night.mp4`; linkato dal README (blob page GitHub → player inline; raw URL verificato via `gh api`).
+
+**Identità commit**: noreply GitHub `akalus69@users.noreply.github.com` (config LOCALE al repo) — l'email di lavoro globale NON è sul branch. Nota trasparenza: il primissimo push conteneva un commit con l'email di lavoro (le `git config` erano state messe prima di `git init` → «fatal: not in a git directory», identity globale ereditata); corretto con `commit --amend --reset-author` + `push --force-with-lease`. Il commit vecchio (7936982) resta tecnicamente raggiungibile via API solo col SHA (non linkato dal repo): per purgarlo del tutto → delete+recreate repo (decisione utente).
+
+**Commit pubblicati**: `4575e1a` «feat: TvosaTrailer v0.1.0 — app Android TV per trailer e «dove vedere»» (+ questo commit docs). Verifica remoto via `gh api`: `trees/main` = 54 path, zero segreti; default branch `main`; repo pubblico.
